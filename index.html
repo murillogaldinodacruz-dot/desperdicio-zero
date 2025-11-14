@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desperdício Zero - Consumo Consciente</title>
+  <style>
+    :root {
+      --bg: #f8f8f8;
+      --text: #333;
+      --card: #fff;
+      --highlight: #2e8b57;
+      --hover: #d6f3de;
+    }
+
+    body.dark {
+      --bg: #121212;
+      --text: #f2f2f2;
+      --card: #1e1e1e;
+      --highlight: #66bb6a;
+      --hover: #2e8b57;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    /* ===== CABEÇALHO FIXO ===== */
+    header {
+      background-color: var(--highlight);
+      color: #fff;
+      text-align: center;
+      padding: 25px 15px 15px 15px;
+      animation: fadeDown 1s ease;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: background-color 0.4s;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    header p {
+      margin: 5px 0 10px;
+      font-size: 1em;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #dfffe0; }
+
+    .dark-toggle {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #fff;
+      color: var(--highlight);
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .dark-toggle:hover {
+      background: #dfffe0;
+    }
+
+    /* ===== CONTEÚDO ===== */
+    .container {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 100px auto 0 auto; /* espaço para o header fixo */
+    }
+
+    h2 {
+      color: var(--highlight);
+      border-left: 5px solid var(--highlight);
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: slideUp 1s ease forwards;
+      transition: background-color 0.4s;
+    }
+
+    button {
+      background-color: var(--highlight);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover { background-color: var(--hover); }
+
+    .calc {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      margin-top: 20px;
+      transition: background-color 0.4s;
+    }
+
+    input {
+      padding: 10px;
+      width: 60px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    ul.links {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.links li {
+      background-color: var(--hover);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: background-color 0.3s;
+    }
+
+    ul.links li:hover {
+      background-color: var(--highlight);
+      color: #fff;
+    }
+
+    ul.links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    ul.links li:hover a {
+      color: #fff;
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Desperdício Zero</h1>
+    <p>Consumo consciente e atitudes sustentáveis para um planeta melhor</p>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#impactos">Impactos</a>
+      <a href="#comoAjudar">Como Ajudar</a>
+      <a href="#dicas">Dicas</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#videos">Vídeos</a>
+    </nav>
+    <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Tema Escuro</button>
+  </header>
+
+  <section id="sobre" class="container">
+    <h2>ODS 12 – Consumo e Produção Responsáveis</h2>
+    <p>
+      O <strong>Desperdício Zero</strong> é um projeto inspirado na <strong>ODS 12</strong>, que busca reduzir o desperdício e incentivar hábitos de consumo conscientes.  
+      Pequenas ações cotidianas, como economizar água e energia ou reaproveitar materiais, geram grandes impactos positivos para o planeta.
+    </p>
+  </section>
+
+  <section id="impactos" class="container">
+    <h2>🌍 Impactos do Desperdício</h2>
+    <div class="card">
+      <p>
+        O desperdício de recursos naturais afeta diretamente o meio ambiente.  
+        Estima-se que, no Brasil, cerca de <strong>30% da água tratada</strong> é desperdiçada, e toneladas de alimentos são jogadas fora todos os dias.
+      </p>
+      <p>
+        Além disso, o consumo exagerado aumenta a emissão de gases poluentes, contribui para o aquecimento global e acelera a escassez de recursos essenciais.
+      </p>
+    </div>
+  </section>
+
+  <section id="comoAjudar" class="container">
+    <h2>💪 Como Você Pode Ajudar</h2>
+    <div class="card">
+      <ul>
+        <li>Planeje suas compras e evite desperdício de alimentos.</li>
+        <li>Reduza o consumo de produtos descartáveis e embalagens plásticas.</li>
+        <li>Prefira produtos reutilizáveis e recicláveis.</li>
+        <li>Compartilhe caronas e utilize transporte público ou bicicleta.</li>
+        <li>Desligue luzes e aparelhos quando não estiver usando.</li>
+        <li>Participe de projetos e campanhas ambientais na sua cidade.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dicas" class="container">
+    <h2>🌱 Dicas Sustentáveis</h2>
+
+    <div class="card">
+      <h3>💧 Economia de Água</h3>
+      <ul>
+        <li>Feche a torneira enquanto escova os dentes.</li>
+        <li>Reaproveite a água da chuva para lavar o quintal.</li>
+        <li>Conserte vazamentos rapidamente.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Economia de Energia</h3>
+      <ul>
+        <li>Prefira lâmpadas de LED.</li>
+        <li>Desligue aparelhos da tomada quando não estiver usando.</li>
+        <li>Aproveite a luz natural durante o dia.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>♻️ Redução de Resíduos</h3>
+      <ul>
+        <li>Evite produtos descartáveis.</li>
+        <li>Separe corretamente o lixo reciclável.</li>
+        <li>Leve sua própria sacola ao mercado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="calculadora" class="container">
+    <h2>🧮 Calculadora Sustentável</h2>
+    <p>Veja quanto você pode economizar adotando hábitos conscientes:</p>
+
+    <div class="calc">
+      <label>Horas que deixa a luz acesa por dia:
+        <input type="number" id="horas" value="2" min="0" max="24"> h
+      </label><br><br>
+      <label>Minutos extras de banho:
+        <input type="number" id="banho" value="5" min="0" max="60"> min
+      </label><br><br>
+      <button onclick="calcular()">Calcular Economia</button>
+      <p id="resultado"></p>
+    </div>
+  </section>
+
+  <section id="videos" class="container">
+    <h2>🎥 Vídeos Educativos</h2>
+    <p>Assista a vídeos sobre consumo responsável e sustentabilidade:</p>
+
+    <ul class="links">
+      <li><a href="https://www.youtube.com/watch?v=0S4zf0ck2ZU" target="_blank">🌿 Documentário - A importância de mudar os hábitos de consumo</a></li>
+      <li><a href="https://www.youtube.com/watch?v=EDBEDtGH-8k" target="_blank">🍎 Cultura do Desperdício – Por uma sociedade mais consciente</a></li>
+      <li><a href="https://www.youtube.com/watch?v=bYXucyu27I0" target="_blank">🌎 O que é Consumo Consciente? | Meio Ambiente</a></li>
+      <li><a href="https://www.youtube.com/watch?v=z6Y_gucyzsk" target="_blank">♻️ ODS e Consumo Consciente</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ErwJXKS0v4E" target="_blank">💧 Desperdício Zero | Juntos contra o desperdício</a></li>
+    </ul>
+  </section>
+
+  <script>
+    // ===== Modo escuro =====
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const btn = document.querySelector('.dark-toggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️ Tema Claro' : '🌙 Tema Escuro';
+    }
+
+    // ===== Rolagem suave =====
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const target = document.querySelector(targetId);
+        const offsetTop = target.offsetTop - 80; // espaço do header
+        window.scrollTo({
+          top: offsetTop,
+          behavior: "smooth"
+        });
+      });
+    });
+
+    // ===== Animação dos cards =====
+    const cards = document.querySelectorAll('.card');
+    window.addEventListener('scroll', () => {
+      cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < window.innerHeight - 50) card.style.animationPlayState = 'running';
+      });
+    });
+
+    // ===== Calculadora =====
+    function calcular() {
+      const horas = parseFloat(document.getElementById("horas").value);
+      const banho = parseFloat(document.getElementById("banho").value);
+      const economiaEnergia = (horas * 0.15 * 30).toFixed(2);
+      const economiaAgua = (banho * 9 * 30).toFixed(0);
+      document.getElementById("resultado").innerHTML =
+        `💡 Você pode economizar cerca de <strong>${economiaEnergia} kWh</strong> de energia e 
+         <strong>${economiaAgua} litros</strong> de água por mês!`;
+    }
+  </script>
+</body>
+</html>
